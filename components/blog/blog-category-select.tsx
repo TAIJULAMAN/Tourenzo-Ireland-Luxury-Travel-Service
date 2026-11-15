@@ -7,11 +7,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 
-interface BlogCategorySelectProps {
-  categories: string[];
-  selectedCategory: string;
-  onCategoryChange: (value: string) => void;
-}
+import { BlogCategorySelectProps } from "./types";
 
 export function BlogCategorySelect({
   categories,

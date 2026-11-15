@@ -2,19 +2,8 @@ import Link from "next/link";
 import Image from "next/image";
 import { Calendar } from "lucide-react";
 
-export interface Blog {
-  id: string;
-  title: string;
-  content: string;
-  category: string;
-  image: string[];
-  createdAt: string;
-  updatedAt: string;
-}
-
-interface BlogGridProps {
-  blogs: Blog[];
-}
+import { BlogItem, BlogGridProps } from "./types";
+export type Blog = BlogItem;
 
 export function BlogGrid({ blogs }: BlogGridProps) {
   const formatDate = (dateStr: string) => {

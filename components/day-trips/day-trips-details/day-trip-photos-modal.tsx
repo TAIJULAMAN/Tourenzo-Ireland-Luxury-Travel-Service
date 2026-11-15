@@ -58,13 +58,7 @@ function ChevronRightIcon(props: React.SVGProps<SVGSVGElement>) {
   );
 }
 
-interface DayTripPhotosModalProps {
-  isOpen: boolean;
-  onClose: () => void;
-  trip: any;
-  allImages: string[];
-  initialPhotoIndex?: number | null;
-}
+import { DayTripPhotosModalProps } from "../types";
 
 export function DayTripPhotosModal({
   isOpen,

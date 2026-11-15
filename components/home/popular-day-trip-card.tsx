@@ -3,17 +3,14 @@ import Image from "next/image";
 import { Clock, Users, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
-interface PopularDayTripCardProps {
-  trip: any;
-  idx?: number;
-}
+import { PopularDayTripCardProps } from "./types";
 
 export default function PopularDayTripCard({
   trip,
   idx,
 }: PopularDayTripCardProps) {
-  const renderDuration = (minutes: number) => {
-    if (!minutes && minutes !== 0) return null;
+  const renderDuration = (minutes?: number) => {
+    if (minutes === undefined || minutes === null) return null;
     const totalMinutes =
       typeof minutes === "string" ? parseInt(minutes, 10) : minutes;
     if (isNaN(totalMinutes)) return null;
@@ -79,7 +76,7 @@ export default function PopularDayTripCard({
               €
               {trip.price ??
                 (trip.vehicles?.length
-                  ? Math.min(...trip.vehicles.map((v: any) => v.price))
+                  ? Math.min(...trip.vehicles.map((v) => v.price))
                   : 0)}
             </span>
           </div>

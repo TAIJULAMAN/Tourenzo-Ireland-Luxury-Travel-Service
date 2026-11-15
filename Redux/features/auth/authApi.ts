@@ -4,7 +4,6 @@ const authApi = baseApi.injectEndpoints({
   endpoints: (builder) => ({
     signUp: builder.mutation({
       query: (data) => {
-        console.log("Data being sent to the API:", data);
         return {
           url: "users",
           method: "POST",

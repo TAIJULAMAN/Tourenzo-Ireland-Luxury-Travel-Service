@@ -14,11 +14,7 @@ const defaultCenter = {
   lng: -8.2439,
 };
 
-interface DayTripMapProps {
-  origin: string;
-  destination: string;
-  stops?: Array<{ name: string; [key: string]: any }>;
-}
+import { DayTripMapProps } from "../types";
 
 export function DayTripMap({ origin, destination }: DayTripMapProps) {
   const { isLoaded } = useGoogleMaps();

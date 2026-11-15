@@ -23,6 +23,8 @@ import {
   PopoverTrigger,
 } from "@/components/ui/popover";
 import { DateTimePickerContent } from "@/components/common/date-time-picker-content";
+import { CounterStepper } from "@/components/common/counter-stepper";
+import { FeatureChecklist } from "@/components/common/feature-checklist";
 import { cn } from "@/lib/utils";
 import { slugifyText, saveBookingSession } from "@/utils/bookingSession";
 import dynamic from "next/dynamic";
@@ -309,52 +311,35 @@ export default function DayTripItinerary({ trip }: { trip: any }) {
             </div>
 
             {/* 3. Good to know */}
-            <div>
-              <h2 className="text-2xl sm:text-3xl font-extrabold text-gray-900 tracking-tight mb-5">
-                Good to know
-              </h2>
-              <ul className="space-y-3 sm:space-y-3.5">
-                <li className="flex items-start gap-3 text-sm sm:text-base text-gray-800 leading-snug">
-                  <Check className="w-5 h-5 text-emerald-600 stroke-[2.5] shrink-0 mt-0.5" />
-                  <span>Two-way private car transfer</span>
-                </li>
-                <li className="flex items-start gap-3 text-sm sm:text-base text-gray-800 leading-snug">
-                  <Check className="w-5 h-5 text-emerald-600 stroke-[2.5] shrink-0 mt-0.5" />
-                  <span>Air-conditioned vehicle</span>
-                </li>
-                <li className="flex items-start gap-3 text-sm sm:text-base text-gray-800 leading-snug">
-                  <Check className="w-5 h-5 text-emerald-600 stroke-[2.5] shrink-0 mt-0.5" />
-                  <span>Personalized pickup and drop-off</span>
-                </li>
-                <li className="flex items-start gap-3 text-sm sm:text-base text-gray-800 leading-snug">
-                  <Check className="w-5 h-5 text-emerald-600 stroke-[2.5] shrink-0 mt-0.5" />
-                  <span>Child seats included free of charge</span>
-                </li>
-                <li className="flex items-start gap-3 text-sm sm:text-base text-gray-800 leading-snug">
-                  <Check className="w-5 h-5 text-emerald-600 stroke-[2.5] shrink-0 mt-0.5" />
-                  <span>Professional English-speaking driver</span>
-                </li>
-                <li className="flex items-start gap-3 text-sm sm:text-base text-gray-800 leading-snug">
-                  <Check className="w-5 h-5 text-emerald-600 stroke-[2.5] shrink-0 mt-0.5" />
-                  <span>Complimentary bottled water</span>
-                </li>
-                <li className="flex items-start gap-3 text-sm sm:text-base text-gray-800 leading-snug">
-                  <Check className="w-5 h-5 text-emerald-600 stroke-[2.5] shrink-0 mt-0.5" />
-                  <span>Free cancellation 24 hours before departure</span>
-                </li>
-                <li className="flex items-start gap-3 text-sm sm:text-base text-gray-800 leading-snug pt-1">
-                  <X className="w-5 h-5 text-gray-400 stroke-[2.5] shrink-0 mt-0.5" />
-                  <span>
-                    Entry/Admission tickets to paid attractions should be
-                    purchased separately unless specified otherwise
-                  </span>
-                </li>
-                <li className="flex items-start gap-3 text-sm sm:text-base text-gray-800 leading-snug">
-                  <X className="w-5 h-5 text-gray-400 stroke-[2.5] shrink-0 mt-0.5" />
-                  <span>Meals, snacks, and gratuity are not included</span>
-                </li>
-              </ul>
-            </div>
+            <FeatureChecklist
+              title="Good to know"
+              items={[
+                { text: "Two-way private car transfer", included: true },
+                { text: "Air-conditioned vehicle", included: true },
+                { text: "Personalized pickup and drop-off", included: true },
+                {
+                  text: "Child seats included free of charge",
+                  included: true,
+                },
+                {
+                  text: "Professional English-speaking driver",
+                  included: true,
+                },
+                { text: "Complimentary bottled water", included: true },
+                {
+                  text: "Free cancellation 24 hours before departure",
+                  included: true,
+                },
+                {
+                  text: "Entry/Admission tickets to paid attractions should be purchased separately unless specified otherwise",
+                  included: false,
+                },
+                {
+                  text: "Meals, snacks, and gratuity are not included",
+                  included: false,
+                },
+              ]}
+            />
 
             {/* Your Trip at a Glance */}
             <div className="min-w-0 pt-2">
@@ -499,26 +484,13 @@ export default function DayTripItinerary({ trip }: { trip: any }) {
                       </span>
                       <span className="text-[11px] text-gray-400">Age 13+</span>
                     </div>
-                    <div className="flex items-center gap-2.5">
-                      <button
-                        type="button"
-                        onClick={() => setAdults(Math.max(1, adults - 1))}
-                        disabled={adults <= 1}
-                        className="w-7 h-7 rounded-lg border border-gray-200 flex items-center justify-center hover:bg-gray-100 disabled:opacity-30 transition-colors"
-                      >
-                        <Minus className="w-3.5 h-3.5" />
-                      </button>
-                      <span className="w-5 text-center text-sm font-bold text-gray-900">
-                        {adults}
-                      </span>
-                      <button
-                        type="button"
-                        onClick={() => setAdults(adults + 1)}
-                        className="w-7 h-7 rounded-lg border border-gray-200 flex items-center justify-center hover:bg-gray-100 transition-colors"
-                      >
-                        <Plus className="w-3.5 h-3.5" />
-                      </button>
-                    </div>
+                    <CounterStepper
+                      value={adults}
+                      onChange={setAdults}
+                      min={1}
+                      max={8}
+                      label="adults"
+                    />
                   </div>
 
                   {/* Children */}
@@ -531,26 +503,13 @@ export default function DayTripItinerary({ trip }: { trip: any }) {
                         Age 0-12 (child seats free)
                       </span>
                     </div>
-                    <div className="flex items-center gap-2.5">
-                      <button
-                        type="button"
-                        onClick={() => setChildren(Math.max(0, children - 1))}
-                        disabled={children <= 0}
-                        className="w-7 h-7 rounded-lg border border-gray-200 flex items-center justify-center hover:bg-gray-100 disabled:opacity-30 transition-colors"
-                      >
-                        <Minus className="w-3.5 h-3.5" />
-                      </button>
-                      <span className="w-5 text-center text-sm font-bold text-gray-900">
-                        {children}
-                      </span>
-                      <button
-                        type="button"
-                        onClick={() => setChildren(children + 1)}
-                        className="w-7 h-7 rounded-lg border border-gray-200 flex items-center justify-center hover:bg-gray-100 transition-colors"
-                      >
-                        <Plus className="w-3.5 h-3.5" />
-                      </button>
-                    </div>
+                    <CounterStepper
+                      value={children}
+                      onChange={setChildren}
+                      min={0}
+                      max={6}
+                      label="children"
+                    />
                   </div>
 
                   {/* Luggage / Bags */}
@@ -563,26 +522,13 @@ export default function DayTripItinerary({ trip }: { trip: any }) {
                         Standard suitcases
                       </span>
                     </div>
-                    <div className="flex items-center gap-2.5">
-                      <button
-                        type="button"
-                        onClick={() => setExtraBags(Math.max(0, extraBags - 1))}
-                        disabled={extraBags <= 0}
-                        className="w-7 h-7 rounded-lg border border-gray-200 flex items-center justify-center hover:bg-gray-100 disabled:opacity-30 transition-colors"
-                      >
-                        <Minus className="w-3.5 h-3.5" />
-                      </button>
-                      <span className="w-5 text-center text-sm font-bold text-gray-900">
-                        {extraBags}
-                      </span>
-                      <button
-                        type="button"
-                        onClick={() => setExtraBags(extraBags + 1)}
-                        className="w-7 h-7 rounded-lg border border-gray-200 flex items-center justify-center hover:bg-gray-100 transition-colors"
-                      >
-                        <Plus className="w-3.5 h-3.5" />
-                      </button>
-                    </div>
+                    <CounterStepper
+                      value={extraBags}
+                      onChange={setExtraBags}
+                      min={0}
+                      max={8}
+                      label="luggage"
+                    />
                   </div>
                 </div>
 

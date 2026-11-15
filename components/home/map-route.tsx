@@ -14,10 +14,7 @@ const center = {
     lng: -8.2439
 };
 
-interface MapRouteProps {
-    pickup?: { lat?: number; lng?: number; name: string }
-    dropoff?: { lat?: number; lng?: number; name: string }
-}
+import { MapRouteProps } from "./types";
 
 export function MapRoute({ pickup, dropoff }: MapRouteProps) {
     const { isLoaded } = useGoogleMaps()

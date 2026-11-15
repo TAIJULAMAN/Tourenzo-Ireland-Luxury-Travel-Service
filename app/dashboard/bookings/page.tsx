@@ -44,15 +44,11 @@ export default function UserBookingsPage() {
     isError: agentError,
   } = useGetAllAgentBookingsQuery({}, { skip: !isAuthenticated || !isAgent });
 
-  console.log("Agent Data:", agentData);
-
   const {
     data: userData,
     isLoading: userLoading,
     isError: userError,
   } = useGetAllUserBookingsQuery({}, { skip: !isAuthenticated || isAgent });
-
-  console.log("User Data:", userData);
 
   const isLoading = agentLoading || userLoading;
   const isError = agentError || userError;

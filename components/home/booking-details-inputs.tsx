@@ -23,30 +23,7 @@ import {
   TooltipProvider,
 } from "@/components/ui/tooltip";
 
-interface BookingDetailsInputsProps {
-  date: Date | undefined;
-  setDate: (date: Date | undefined) => void;
-  time: string;
-  setTime: (time: string) => void;
-  isCalendarOpen: boolean;
-  setIsCalendarOpen: (open: boolean) => void;
-  today: Date;
-  isTimeDisabled: (date: Date | undefined, time: string) => boolean;
-
-  extraBags: number;
-  setExtraBags: (val: number) => void;
-
-  // Optional props for Return Date & Time
-  tripType?: string;
-  activeTab?: string;
-  returnDate?: Date | undefined;
-  setReturnDate?: (date: Date | undefined) => void;
-  returnTime?: string;
-  setReturnTime?: (time: string) => void;
-  isReturnCalendarOpen?: boolean;
-  setIsReturnCalendarOpen?: (open: boolean) => void;
-  isReturnTimeDisabled?: (time: string) => boolean;
-}
+import { BookingDetailsInputsProps } from "./types";
 
 export function BookingDetailsInputs({
   date,

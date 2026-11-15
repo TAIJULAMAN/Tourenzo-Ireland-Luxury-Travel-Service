@@ -5,19 +5,21 @@ import { JwtPayload } from "jwt-decode";
 // Store user info in localStorage
 export const storeUserInfo = (userData: any): void => {
   if (typeof window !== "undefined") {
+    localStorage.setItem("user", JSON.stringify(userData));
     localStorage.setItem("userData", JSON.stringify(userData));
   }
 };
 
 // Retrieve user data from localStorage
 export const getUserData = <T = any>(): T | null => {
-  const userData = getFromLocalStorage("userData");
+  const userData = getFromLocalStorage("user") || getFromLocalStorage("userData");
   return userData ? JSON.parse(userData) : null;
 };
 
 // Store user token in localStorage
 export const storeUserToken = ({ accessToken }: { accessToken: string }): void => {
   if (accessToken) {
+    setToLocalStorage("token", accessToken);
     setToLocalStorage("accessToken", accessToken);
   }
 };
@@ -25,9 +27,8 @@ export const storeUserToken = ({ accessToken }: { accessToken: string }): void =
 // Retrieve user token from localStorage
 export const getUserToken = (): string => {
   if (typeof window === "undefined") return "";
-  const token = localStorage.getItem("accessToken");
+  const token = localStorage.getItem("token") || localStorage.getItem("accessToken");
   if (!token) {
-    console.warn("Authorization token is missing or invalid.");
     return "";
   }
   return token;
@@ -43,7 +44,6 @@ export const getResetToken = (): string => {
   if (typeof window === "undefined") return "";
   const token = localStorage.getItem("resetToken");
   if (!token) {
-    console.error("Reset token is missing or invalid.");
     return "";
   }
   return token;
@@ -51,7 +51,7 @@ export const getResetToken = (): string => {
 
 // Retrieve user info (decoded token) from localStorage
 export const getUserInfo = <T = JwtPayload>(): T | null => {
-  const authToken = getFromLocalStorage("accessToken");
+  const authToken = getFromLocalStorage("token") || getFromLocalStorage("accessToken");
   if (authToken) {
     try {
       const decodedData = decodeAuthToken<T>(authToken);
@@ -59,21 +59,22 @@ export const getUserInfo = <T = JwtPayload>(): T | null => {
     } catch (error) {
       console.error("Error decoding the token:", error);
       removeAccessToken(); // Cleanup invalid token
-      return null; // Gracefully return null if decoding fails
+      return null;
     }
   }
-  return null; // If no token is found, return null
+  return null;
 };
 
 // Check if the user is logged in
 export const isLoggedIn = (): boolean => {
-  const authToken = getFromLocalStorage("accessToken");
-  return !!authToken; // Returns true if token exists
+  const authToken = getFromLocalStorage("token") || getFromLocalStorage("accessToken");
+  return !!authToken;
 };
 
 // Remove the access token from localStorage
 export const removeAccessToken = (): void => {
   if (typeof window !== "undefined") {
+    localStorage.removeItem("token");
     localStorage.removeItem("accessToken");
   }
 };
@@ -81,8 +82,11 @@ export const removeAccessToken = (): void => {
 // Remove all user info from localStorage
 export const clearUserInfo = (): void => {
   if (typeof window !== "undefined") {
+    localStorage.removeItem("token");
     localStorage.removeItem("accessToken");
+    localStorage.removeItem("user");
     localStorage.removeItem("userData");
+    localStorage.removeItem("refreshToken");
   }
 };
 

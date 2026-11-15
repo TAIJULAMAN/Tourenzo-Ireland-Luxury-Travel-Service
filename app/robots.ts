@@ -14,6 +14,7 @@ export default function robots(): MetadataRoute.Robots {
           "/auth/",
           "/booking/",
           "/payment-cancle/",
+          "/payment-cancel/",
           "/payment-confirmation/",
           "/api/",
         ],

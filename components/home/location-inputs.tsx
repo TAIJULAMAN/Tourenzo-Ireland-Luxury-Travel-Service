@@ -14,35 +14,7 @@ import {
 } from "@/components/ui/tooltip";
 import { cn } from "@/lib/utils";
 
-interface LocationInputsProps {
-  activeTab: string;
-  pickupRef: React.RefObject<HTMLDivElement | null>;
-  pickupLocation: string;
-  setPickupLocation: (val: string) => void;
-  setPValue: (val: string, shouldFetchData?: boolean) => void;
-  showPickupDropdown: boolean;
-  setShowPickupDropdown: (show: boolean) => void;
-  pStatus: string;
-  pData: google.maps.places.AutocompletePrediction[];
-  isOutOfRange: (desc: string) => boolean;
-  handlePickupSelect: (desc: string) => void;
-
-  dropoffRef: React.RefObject<HTMLDivElement | null>;
-  dropoffLocation: string;
-  setDropoffLocation: (val: string) => void;
-  setDValue: (val: string, shouldFetchData?: boolean) => void;
-  showDropoffDropdown: boolean;
-  setShowDropoffDropdown: (show: boolean) => void;
-  dStatus: string;
-  dData: google.maps.places.AutocompletePrediction[];
-  handleDropoffSelect: (desc: string) => void;
-
-  adults: number;
-  setAdults: (val: number) => void;
-  children: number;
-  setChildren: (val: number) => void;
-  totalPassengers: number;
-}
+import { LocationInputsProps } from "./types";
 
 export function LocationInputs({
   activeTab,

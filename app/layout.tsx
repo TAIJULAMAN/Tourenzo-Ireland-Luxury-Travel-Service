@@ -2,11 +2,9 @@ import type React from "react"
 import type { Metadata } from "next"
 import { Plus_Jakarta_Sans } from "next/font/google"
 import { Analytics } from "@vercel/analytics/next"
-import { AuthProvider } from "@/contexts/AuthContext"
 import ReduxProvider from "@/Redux/ReduxProvider"
 import { Toaster } from "sonner"
 import "./globals.css"
-import "leaflet/dist/leaflet.css"
 import Script from "next/script"
 
 import { ClientLayout } from "@/components/layout/client-layout"
@@ -182,9 +180,7 @@ export default function RootLayout({
           />
         )}
         <ReduxProvider>
-          <AuthProvider>
-            <ClientLayout>{children}</ClientLayout>
-          </AuthProvider>
+          <ClientLayout>{children}</ClientLayout>
           <Toaster position="top-center" richColors />
         </ReduxProvider>
         <Analytics />

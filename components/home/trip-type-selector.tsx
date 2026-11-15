@@ -1,13 +1,7 @@
 import { Timer, Minus, Plus } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
-interface TripTypeSelectorProps {
-  activeTab: string;
-  tripType: string;
-  setTripType: (type: string) => void;
-  duration: number;
-  setDuration: (val: number) => void;
-}
+import { TripTypeSelectorProps } from "./types";
 
 export function TripTypeSelector({
   activeTab,

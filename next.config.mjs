@@ -40,6 +40,11 @@ const nextConfig = {
         hostname: 'images.unsplash.com',
         pathname: '/**',
       },
+      {
+        protocol: 'https',
+        hostname: 'api.tourenzo.com',
+        pathname: '/**',
+      },
     ],
   },
   async headers() {

@@ -5,11 +5,7 @@ import Image from "next/image";
 import { Clock, MapPin, Info, ShieldCheck } from "lucide-react";
 import { DayTripPhotosModal } from "@/components/day-trips/day-trips-details/day-trip-photos-modal";
 
-interface TransferJourneyAtAGlanceProps {
-  transferRoute?: any;
-  pickupLocation?: string;
-  dropoffLocation?: string;
-}
+import { TransferJourneyAtAGlanceProps } from "./types";
 
 export function TransferJourneyAtAGlance({
   transferRoute,

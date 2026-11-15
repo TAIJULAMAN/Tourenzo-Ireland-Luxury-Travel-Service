@@ -4,14 +4,7 @@ import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { ArrowLeft } from "lucide-react";
 
-interface PageHeaderProps {
-    title: string;
-    description?: string;
-    showBackButton?: boolean;
-    backButtonText?: string;
-    backButtonHref?: string;
-    actions?: React.ReactNode;
-}
+import { PageHeaderProps } from "./types";
 
 export function PageHeader({
     title,

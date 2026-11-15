@@ -1,9 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 
-interface FooterProps {
-  className?: string;
-}
+import { FooterProps } from "./types";
 
 export function Footer({ className = "" }: FooterProps) {
   return (

@@ -9,10 +9,11 @@ import {
 } from "@/Redux/features/transfers/transfersApi";
 import Loading from "@/components/common/loading";
 import { Clock, Route, ArrowRight } from "lucide-react";
+import { PopularTransferRoutesProps } from "../types";
 
 export default function PopularTransferRoutes({
   initialLocation,
-}: { initialLocation?: string } = {}) {
+}: PopularTransferRoutesProps = {}) {
   const searchParams = useSearchParams();
   const locationParam =
     initialLocation ||
@@ -44,8 +45,6 @@ export default function PopularTransferRoutes({
     },
     { skip: serviceTypeParam !== "PRIVATE_TRANSFER" },
   );
-
-  console.log("privateTransfers of aaaaaaa", privateTransfers);
 
   const isLoading = isAirportLoading || isPrivateLoading;
   const isError = isAirportError || isPrivateError;

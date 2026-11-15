@@ -2,9 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { Clock, Users, ArrowRight } from "lucide-react";
 
-interface TripCardProps {
-  trip: any;
-}
+import { TripCardProps } from "./types";
 
 export default function TripCard({ trip }: TripCardProps) {
   return (

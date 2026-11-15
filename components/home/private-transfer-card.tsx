@@ -2,17 +2,14 @@ import Link from "next/link";
 import Image from "next/image";
 import { Clock, Route, ArrowRight } from "lucide-react";
 
-interface PrivateTransferCardProps {
-  transfer: any;
-  idx?: number;
-}
+import { PrivateTransferCardProps } from "./types";
 
 export default function PrivateTransferCard({
   transfer,
   idx,
 }: PrivateTransferCardProps) {
-  const renderDuration = (minutes: number) => {
-    if (!minutes && minutes !== 0) return null;
+  const renderDuration = (minutes?: number) => {
+    if (minutes === undefined || minutes === null) return null;
     const totalMinutes =
       typeof minutes === "string" ? parseInt(minutes, 10) : minutes;
     if (isNaN(totalMinutes)) return null;

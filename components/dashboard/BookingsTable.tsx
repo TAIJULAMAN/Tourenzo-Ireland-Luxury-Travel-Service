@@ -34,14 +34,7 @@ import {
 } from "@/components/ui/dialog";
 import { ReviewModal } from "./ReviewModal";
 
-interface BookingsTableProps {
-  statusFilter: string;
-  setStatusFilter: (val: string) => void;
-  isLoading: boolean;
-  isError: boolean;
-  filteredBookings: any[];
-  handleViewBooking: (booking: any) => void;
-}
+import { BookingsTableProps } from "./types";
 
 export function BookingsTable({
   statusFilter,
@@ -60,12 +53,6 @@ export function BookingsTable({
   const handleUpdateStatus = async () => {
     if (!selectedBooking) return;
     const id = selectedBooking._id || selectedBooking.id;
-    console.log("=== DEBUG BOOKING STATUS UPDATE ===");
-    console.log("selectedBooking object:", selectedBooking);
-    console.log("booking._id:", selectedBooking._id);
-    console.log("booking.id:", selectedBooking.id);
-    console.log("Extracted ID to send:", id);
-    console.log("Selected Status:", selectedStatus);
 
     try {
       await updateBookingStatus({

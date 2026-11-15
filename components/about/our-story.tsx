@@ -3,10 +3,9 @@
 import { useGetAboutQuery } from "@/Redux/features/settings/aboutApi";
 
 export function OurStory() {
-  const { data, isLoading } = useGetAboutQuery();
+  const { data } = useGetAboutQuery();
   const description = data?.data?.description;
 
-  console.log(description, "data of about");
   return (
     <section className="max-w-7xl mx-auto px-4 sm:px-6 md:px-8 mb-12 sm:mb-16">
       <div className="max-w-7xl mx-auto text-center">

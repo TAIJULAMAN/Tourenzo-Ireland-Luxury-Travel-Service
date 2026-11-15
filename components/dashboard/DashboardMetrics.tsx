@@ -8,11 +8,7 @@ import {
   ArrowDownRight,
 } from "lucide-react";
 
-interface DashboardMetricsProps {
-  isLoading: boolean;
-  isAgent: boolean;
-  dashboardData: any;
-}
+import { DashboardMetricsProps } from "./types";
 
 export function DashboardMetrics({
   isLoading,

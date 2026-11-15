@@ -4,13 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Tooltip, TooltipTrigger, TooltipContent } from "@/components/ui/tooltip";
 
-interface HeroDurationProps {
-  isDurationOpen: boolean;
-  setIsDurationOpen: (open: boolean) => void;
-  duration: string;
-  setDuration: (duration: string) => void;
-  durationTooltip: string;
-}
+import { HeroDurationProps } from "./types";
 
 export function HeroDuration({
   isDurationOpen,

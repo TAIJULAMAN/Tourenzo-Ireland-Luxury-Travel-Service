@@ -2,10 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { Star, Clock, ArrowRight } from "lucide-react";
 
-interface PopularMultiDayTourCardProps {
-  tour: any;
-  idx?: number;
-}
+import { PopularMultiDayTourCardProps } from "./types";
 
 export default function PopularMultiDayTourCard({ tour, idx }: PopularMultiDayTourCardProps) {
   const stripHtml = (html: string) => {

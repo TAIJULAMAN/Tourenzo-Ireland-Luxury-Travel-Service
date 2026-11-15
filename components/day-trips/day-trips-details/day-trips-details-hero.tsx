@@ -12,7 +12,15 @@ import {
   ChevronLeft,
   ImageIcon,
 } from "lucide-react";
-import { DayTripPhotosModal } from "./day-trip-photos-modal";
+import dynamic from "next/dynamic";
+
+const DayTripPhotosModal = dynamic(
+  () =>
+    import("./day-trip-photos-modal").then((mod) => ({
+      default: mod.DayTripPhotosModal,
+    })),
+  { ssr: false },
+);
 
 export default function DayTripsDetailsHero({ trip }: { trip: any }) {
   const [currentIndex, setCurrentIndex] = useState(0);

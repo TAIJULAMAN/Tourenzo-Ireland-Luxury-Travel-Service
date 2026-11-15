@@ -4,9 +4,7 @@ import { usePathname } from "next/navigation";
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
 
-interface ClientLayoutProps {
-  children: React.ReactNode;
-}
+import { ClientLayoutProps } from "./types";
 
 export function ClientLayout({ children }: ClientLayoutProps) {
   const pathname = usePathname();

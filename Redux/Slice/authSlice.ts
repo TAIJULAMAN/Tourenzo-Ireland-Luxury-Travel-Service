@@ -1,15 +1,8 @@
 import { createSlice, PayloadAction } from "@reduxjs/toolkit";
-
-interface User {
-  id: string;
-  email: string;
-  name?: string;
-  role?: string;
-  [key: string]: any;
-}
+import { UserProfile } from "@/types";
 
 interface AuthState {
-  user: User | null;
+  user: UserProfile | null;
   token: string | null;
   refreshToken: string | null;
 }
@@ -24,7 +17,7 @@ export const authSlice = createSlice({
   name: "auth",
   initialState,
   reducers: {
-    setUser: (state, action: PayloadAction<{ user: User; accessToken: string; refreshToken: string }>) => {
+    setUser: (state, action: PayloadAction<{ user: UserProfile; accessToken: string; refreshToken: string }>) => {
       const { user, accessToken, refreshToken } = action.payload;
 
       state.user = user;
@@ -45,8 +38,10 @@ export const authSlice = createSlice({
       // Clear localStorage
       if (typeof window !== "undefined") {
         localStorage.removeItem("token");
+        localStorage.removeItem("accessToken");
         localStorage.removeItem("refreshToken");
         localStorage.removeItem("user");
+        localStorage.removeItem("userData");
       }
     },
   },

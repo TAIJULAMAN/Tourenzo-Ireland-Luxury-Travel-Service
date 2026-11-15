@@ -1,15 +1,6 @@
 import { cn } from "@/lib/utils";
 
-interface SectionHeaderProps {
-  title: React.ReactNode;
-  subtitle?: string;
-  description?: React.ReactNode;
-  alignment?: "left" | "center";
-  className?: string;
-  isMainHeading?: boolean;
-  titleClassName?: string;
-  descriptionClassName?: string;
-}
+import { SectionHeaderProps } from "./types";
 
 export function SectionHeader({
   title,

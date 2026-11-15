@@ -5,11 +5,7 @@ import Image from "next/image";
 import { Clock, MapPin, Info } from "lucide-react";
 import { DayTripPhotosModal } from "./day-trip-photos-modal";
 
-interface DayTripAtAGlanceProps {
-  trip: any;
-  pickupLocation?: string;
-  dropoffLocation?: string;
-}
+import { DayTripAtAGlanceProps } from "../types";
 
 export function DayTripAtAGlance({
   trip,

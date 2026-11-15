@@ -13,11 +13,17 @@ import {
   ImageIcon,
   Route as RouteIcon,
 } from "lucide-react";
-import { DayTripPhotosModal } from "@/components/day-trips/day-trips-details/day-trip-photos-modal";
+import dynamic from "next/dynamic";
 
-interface TransferDetailsHeroProps {
-  transferRoute?: any;
-}
+const DayTripPhotosModal = dynamic(
+  () =>
+    import("@/components/day-trips/day-trips-details/day-trip-photos-modal").then(
+      (mod) => ({ default: mod.DayTripPhotosModal }),
+    ),
+  { ssr: false },
+);
+
+import { TransferDetailsHeroProps } from "./types";
 
 export default function TransferDetailsHero({
   transferRoute,

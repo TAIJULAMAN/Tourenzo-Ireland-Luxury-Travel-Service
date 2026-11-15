@@ -5,15 +5,8 @@ import { Calendar } from "@/components/ui/calendar";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
-interface DateTimePickerContentProps {
-  date: Date | undefined;
-  setDate: (date: Date | undefined) => void;
-  time?: string;
-  setTime: (time: string) => void;
-  onClose: () => void;
-  isTimeDisabled?: (date: Date | undefined, time: string) => boolean;
-  minDate?: Date;
-}
+import { DateTimePickerProps } from "./types";
+export type { DateTimePickerProps as DateTimePickerContentProps };
 
 export function DateTimePickerContent({
   date,
@@ -23,7 +16,7 @@ export function DateTimePickerContent({
   onClose,
   isTimeDisabled,
   minDate,
-}: DateTimePickerContentProps) {
+}: DateTimePickerProps) {
   const today = new Date();
   today.setHours(0, 0, 0, 0);
   const effectiveMinDate = minDate || today;
